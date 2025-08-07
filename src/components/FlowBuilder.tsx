@@ -75,21 +75,21 @@ const FlowBuilder = () => {
           />
         </div>
 
-        {/* Canvas Area */}
-        <div className="flex-1 bg-flow-canvas">
+        {/* Flow Structure - Now in Center */}
+        <div className="flex-1 bg-flow-sidebar border-r border-flow-sidebar-border">
+          <FlowStructure 
+            currentScreen={currentScreen}
+            onScreenSelect={setCurrentScreen}
+          />
+        </div>
+
+        {/* Canvas Area - Now on Right */}
+        <div className="w-96 bg-flow-canvas">
           <FlowCanvas 
             currentScreen={currentScreen}
             selectedComponent={selectedComponent}
             isPreviewMode={isPreviewMode}
             onScreenUpdate={setCurrentScreen}
-          />
-        </div>
-
-        {/* Flow Structure */}
-        <div className="w-80 bg-flow-sidebar border-l border-flow-sidebar-border">
-          <FlowStructure 
-            currentScreen={currentScreen}
-            onScreenSelect={setCurrentScreen}
           />
         </div>
       </div>
