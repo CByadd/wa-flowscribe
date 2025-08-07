@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PhonePreview } from './PhonePreview';
-import type { FlowComponent, FlowScreen } from './FlowBuilder';
+import type { FlowComponent, FlowScreen } from '../types/FlowTypes';
 
 interface FlowCanvasProps {
   currentScreen: FlowScreen;

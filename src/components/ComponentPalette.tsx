@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Search, Lock, Calendar, Image, Mail, Phone, Check, Hash, FileText, Radio, Link, Camera, Circle } from 'lucide-react';
-import type { FlowComponent } from './FlowBuilder';
+import type { FlowComponent } from '../types/FlowTypes';
 
 interface ComponentPaletteProps {
   onComponentSelect: (component: FlowComponent | null) => void;
   selectedComponent: FlowComponent | null;
+  onAddScreen?: (type: 'welcome' | 'input' | 'confirmation' | 'custom') => void;
 }
 
 const componentTypes = [
@@ -33,7 +34,7 @@ const componentTypes = [
   { id: 'photo-picker', name: 'Photo Picker', icon: Camera, color: 'bg-pink-100 text-pink-600' },
 ];
 
-export const ComponentPalette = ({ onComponentSelect, selectedComponent }: ComponentPaletteProps) => {
+export const ComponentPalette = ({ onComponentSelect, selectedComponent, onAddScreen }: ComponentPaletteProps) => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredComponents = componentTypes.filter(comp =>

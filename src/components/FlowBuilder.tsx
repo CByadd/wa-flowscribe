@@ -4,26 +4,14 @@ import { FlowCanvas } from './FlowCanvas';
 import { FlowStructure } from './FlowStructure';
 import { Button } from '@/components/ui/button';
 import { Play, Save, Settings, ArrowLeft } from 'lucide-react';
-
-export interface FlowComponent {
-  id: string;
-  type: string;
-  name: string;
-  icon: string;
-  props: Record<string, any>;
-}
-
-export interface FlowScreen {
-  id: string;
-  name: string;
-  components: FlowComponent[];
-}
+import type { FlowComponent, FlowScreen } from '../types/FlowTypes';
 
 const FlowBuilder = () => {
   const [selectedComponent, setSelectedComponent] = useState<FlowComponent | null>(null);
   const [currentScreen, setCurrentScreen] = useState<FlowScreen>({
     id: 'welcome',
     name: 'Welcome screen',
+    type: 'welcome',
     components: []
   });
 
